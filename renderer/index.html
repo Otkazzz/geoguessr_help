@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; script-src 'self'; connect-src 'self';"
+    />
+    <title>Geo Capture - By Otkaz</title>
+    <link rel="stylesheet" href="vendor/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>Geo Capture <span class="byline">— By Otkaz</span></h1>
+      <p class="subtitle">Collez une capture (Ctrl+V) — analyse visuelle via <strong>Google Gemini</strong> (quota gratuit)</p>
+    </header>
+
+    <main class="main">
+      <section class="drop-zone" id="dropZone" tabindex="0" aria-label="Zone de collage d’image">
+        <div id="placeholder" class="placeholder">
+          <span class="placeholder-icon">📋</span>
+          <p>Cliquez ici puis <kbd>Ctrl</kbd>+<kbd>V</kbd> pour coller une image</p>
+          <p class="hint">Ou glissez-déposez un fichier image</p>
+        </div>
+        <img id="preview" class="preview hidden" alt="Aperçu" />
+      </section>
+
+      <div class="actions">
+        <button type="button" id="btnAnalyze" class="btn primary" disabled>Analyser le paysage</button>
+        <button type="button" id="btnClear" class="btn ghost">Effacer</button>
+      </div>
+
+      <section id="status" class="status hidden" role="status"></section>
+
+      <section id="resultBlock" class="result-block hidden">
+        <h2>Estimation</h2>
+        <div class="card main-guess">
+          <p class="location location-with-map">
+            <span class="location-text">
+              <strong id="mainCountry"></strong>
+              <span class="sep">·</span>
+              <span id="mainCity"></span>
+            </span>
+            <button
+              type="button"
+              id="btnMapMain"
+              class="map-launch"
+              title="Survolez pour ouvrir la carte (clic aussi)"
+              aria-label="Voir le lieu sur une carte"
+            >
+              🗺
+            </button>
+          </p>
+          <p id="mainExplain" class="explain"></p>
+          <p class="confidence">Confiance : <span id="mainConfidence"></span></p>
+          <button type="button" id="btnValidateMain" class="btn validate">
+            Valider cette estimation
+          </button>
+        </div>
+
+        <h3>Autres localisations possibles</h3>
+        <p class="alt-hint">Choisissez la bonne réponse si elle figure ci-dessous — cela enrichit les prochaines analyses.</p>
+        <ul id="alternativesList" class="alternatives"></ul>
+
+        <div class="feedback-area">
+          <button type="button" id="btnNone" class="btn secondary">Aucune des trois</button>
+          <div id="feedbackPanel" class="feedback-panel hidden">
+            <label for="feedbackText">Précisez ce que vous savez (panneaux, langue, monuments, contexte…)</label>
+            <textarea id="feedbackText" rows="4" placeholder="Ex. : panneau en cyrillique, architecture haussmannienne, tram bleu…"></textarea>
+            <button type="button" id="btnRefine" class="btn primary">Réanalyser avec ce contexte</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="mapModal" class="map-modal hidden" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle">
+      <button type="button" class="map-modal-backdrop" id="mapModalBackdrop" aria-label="Fermer la carte"></button>
+      <div class="map-modal-panel">
+        <div class="map-modal-head">
+          <h2 id="mapModalTitle">Carte</h2>
+          <button type="button" id="mapModalClose" class="map-modal-close" aria-label="Fermer">×</button>
+        </div>
+        <p id="mapModalStatus" class="map-modal-status"></p>
+        <div id="mapContainer" class="map-container"></div>
+        <p class="map-modal-attrib">
+          <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a>
+          · ©
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer"
+            >OpenStreetMap</a
+          >
+          contributors · Géocodage
+          <a href="https://nominatim.org/" target="_blank" rel="noopener noreferrer">Nominatim</a>
+        </p>
+      </div>
+    </div>
+
+    <footer class="app-footer" role="contentinfo">
+      <p><strong>Geo Capture</strong> — By <strong>Otkaz</strong> · Gemini · Electron</p>
+    </footer>
+
+    <script src="vendor/leaflet.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

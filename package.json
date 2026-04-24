@@ -1,0 +1,26 @@
+{
+  "name": "geo-capture-by-otkaz",
+  "version": "1.0.0",
+  "description": "Geo Capture - By Otkaz — paysage / pays / ville",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "postinstall": "node scripts/copy-leaflet.cjs"
+  },
+  "keywords": [
+    "electron",
+    "vision",
+    "géolocalisation"
+  ],
+  "author": "Otkaz",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "leaflet": "^1.9.4"
+  }
+}
